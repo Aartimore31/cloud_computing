@@ -1,0 +1,27 @@
+ssh -i "C:\Users\Hp\Downloads\aaru1.pem" ec2-user@VM1_IP
+
+nano demo.txt
+cat demo.txt
+exit
+
+key copy:
+
+scp -i "C:\Users\Hp\Downloads\aaru1.pem" "C:\Users\Hp\Downloads\aaru2.pem" ec2-user@VM1_IP:/home/ec2-user/
+
+login again to vm1
+ssh -i "C:\Users\Hp\Downloads\aaru1.pem" ec2-user@VM1_IP
+
+give permission to key 
+chmod 400 aaru2.pem
+
+transfer file
+scp -i aaru2.pem demo.txt ec2-user@VM2_IP:/home/ec2-user/
+
+exit
+
+login to vm2
+
+ssh -i "C:\Users\Hp\Downloads\aaru2.pem" ec2-user@VM2_IP
+
+ls
+cat demo.txt
